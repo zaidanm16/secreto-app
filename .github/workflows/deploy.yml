@@ -23,6 +23,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: node scripts/check-placeholders.mjs
       - run: npm run check
       - uses: actions/upload-pages-artifact@v3
         with:

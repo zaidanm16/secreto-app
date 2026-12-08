@@ -1,5 +1,13 @@
+/* Secreto gold, tuned per theme so text keeps WCAG AA contrast. */
 :root {
   --sl-color-accent-low: #4a3600;
   --sl-color-accent: #ffc01b;
   --sl-color-accent-high: #ffe7a3;
+}
+
+/* Gold on white is 1.64:1; a darker amber is 5.33:1. */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ffe9b3;
+  --sl-color-accent: #8a6500;
+  --sl-color-accent-high: #5c4400;
 }

@@ -12,12 +12,12 @@ This is a summary. The chart's `values.yaml` is the complete list with defaults.
 | `image.tag` | Chart version | Pin a release |
 | `existingSecret` | `""` | Read all credentials from an existing secret (recommended) |
 | `secret.*` | empty | Let the chart create the secret instead |
-| `gateway.enabled` | `true` | Create Gateway API resources |
+| `gateway.enabled` | `false` | Opt in to Gateway API resources once a GatewayClass exists |
 | `gateway.className` | `nginx` | Match your GatewayClass |
-| `gateway.hostname` | `secreto.example.com` | Public hostname |
+| `gateway.hostname` | set your own | Public hostname, for example `secreto.example.com` |
 | `gateway.tls.enabled` | `false` | Add an HTTPS listener |
 | `ingress.enabled` | `false` | Use a classic Ingress instead |
-| `ingress.host` | `secreto.example.com` | Ingress hostname |
+| `ingress.host` | set your own | Ingress hostname, for example `secreto.example.com` |
 | `postgresql.enabled` | `false` | Let the chart create a CloudNativePG cluster |
 | `persistence.enabled` | `false` | Keep caches across restarts |
 | `autoMigrate` | `false` | Apply pending SQL migrations on startup |

@@ -12,12 +12,12 @@ Ini ringkasan. `values.yaml` chart adalah daftar lengkap beserta default-nya.
 | `image.tag` | Versi chart | Pin satu rilis |
 | `existingSecret` | `""` | Baca semua kredensial dari secret yang sudah ada (disarankan) |
 | `secret.*` | kosong | Biarkan chart membuat secret-nya |
-| `gateway.enabled` | `true` | Buat resource Gateway API |
+| `gateway.enabled` | `false` | Aktifkan resource Gateway API setelah GatewayClass tersedia |
 | `gateway.className` | `nginx` | Sesuaikan dengan GatewayClass Anda |
-| `gateway.hostname` | `secreto.example.com` | Hostname publik |
+| `gateway.hostname` | isi sendiri | Hostname publik, misalnya `secreto.example.com` |
 | `gateway.tls.enabled` | `false` | Tambah listener HTTPS |
 | `ingress.enabled` | `false` | Pakai Ingress klasik sebagai gantinya |
-| `ingress.host` | `secreto.example.com` | Hostname Ingress |
+| `ingress.host` | isi sendiri | Hostname Ingress, misalnya `secreto.example.com` |
 | `postgresql.enabled` | `false` | Biarkan chart membuat cluster CloudNativePG |
 | `persistence.enabled` | `false` | Simpan cache antar restart |
 | `autoMigrate` | `false` | Terapkan migrasi SQL yang tertunda saat startup |
