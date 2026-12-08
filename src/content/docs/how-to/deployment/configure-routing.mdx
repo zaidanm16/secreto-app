@@ -1,0 +1,51 @@
+---
+title: Configure routing
+description: Expose Secreto through Gateway API, Ingress, or neither.
+---
+
+Pick exactly one way to reach Secreto. The chart installs on any cluster; routing is opt-in.
+
+## Check what the cluster has
+
+```bash
+kubectl get gatewayclass   # Gateway API controller
+kubectl get ingressclass   # classic Ingress controller
+```
+
+## Option 1: Gateway API (recommended when available)
+
+```yaml
+gateway:
+  enabled: true
+  className: nginx   # eg, istio, nginx, traefik depending on the controller
+  hostname: secreto.example.com
+  tls:
+    enabled: true
+    secretName: secreto-tls
+```
+
+The CRDs alone are not enough: a controller must reconcile them. If none is installed, the install fails with `no matches for kind "Gateway"` or the Gateway stays `Pending`.
+
+## Option 2: Ingress (legacy controllers)
+
+```yaml
+gateway:
+  enabled: false
+ingress:
+  enabled: true
+  className: nginx
+  host: secreto.example.com
+  tls:
+    enabled: true
+    secretName: secreto-tls
+```
+
+## Option 3: Neither
+
+Reach the app with `kubectl port-forward` or a load balancer you manage.
+
+## Notes
+
+- Do not enable both Gateway and Ingress: the Gateway wins and the Ingress adds a second conflicting path.
+- Keep TLS on. Credentials and session cookies cross it.
+- With cert-manager, annotate the Gateway or Ingress with your ClusterIssuer.

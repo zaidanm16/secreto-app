@@ -1,0 +1,41 @@
+---
+title: Upgrade and roll back
+description: Move to a new Secreto release safely and revert a bad one.
+---
+
+## Before an upgrade
+
+1. Back up the PostgreSQL database.
+2. Read the release notes for required values or migrations.
+3. Diff your values file against the new chart's defaults.
+
+## Dry run
+
+```bash
+helm upgrade secreto secreto/secreto \
+  -f /tmp/secreto-values.yaml -n secreto --dry-run
+```
+
+## Upgrade
+
+```bash
+helm upgrade secreto secreto/secreto \
+  -f /tmp/secreto-values.yaml -n secreto
+kubectl -n secreto rollout status deploy/secreto
+```
+
+Prefer the values file over `--reuse-values`: reuse keeps the old release's values and ignores new chart defaults.
+
+## Roll back
+
+```bash
+helm -n secreto history secreto
+helm -n secreto rollback secreto <revision>
+kubectl -n secreto rollout status deploy/secreto
+```
+
+Rolling back the Deployment does not undo database migrations. If a release applied new migrations, check whether they are backward compatible before rolling back.
+
+## Downtime
+
+With `persistence.enabled: true` and a ReadWriteOnce volume, the rollout strategy becomes `Recreate`, so expect a short downtime during upgrades. Use ReadWriteMany storage to keep zero-downtime rolling.

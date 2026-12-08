@@ -1,0 +1,41 @@
+---
+title: Upgrade dan rollback
+description: Pindah ke rilis Secreto baru dengan aman dan kembalikan yang bermasalah.
+---
+
+## Sebelum upgrade
+
+1. Backup database PostgreSQL.
+2. Baca release notes untuk values atau migrasi yang dibutuhkan.
+3. Bandingkan values file Anda dengan default chart baru.
+
+## Dry run
+
+```bash
+helm upgrade secreto secreto/secreto \
+  -f /tmp/secreto-values.yaml -n secreto --dry-run
+```
+
+## Upgrade
+
+```bash
+helm upgrade secreto secreto/secreto \
+  -f /tmp/secreto-values.yaml -n secreto
+kubectl -n secreto rollout status deploy/secreto
+```
+
+Lebih baik pakai values file daripada `--reuse-values`: reuse mempertahankan values rilis lama dan mengabaikan default chart baru.
+
+## Rollback
+
+```bash
+helm -n secreto history secreto
+helm -n secreto rollback secreto <revision>
+kubectl -n secreto rollout status deploy/secreto
+```
+
+Rollback Deployment tidak membatalkan migrasi database. Jika sebuah rilis menerapkan migrasi baru, cek dulu apakah migrasi itu kompatibel mundur sebelum rollback.
+
+## Downtime
+
+Dengan `persistence.enabled: true` dan volume ReadWriteOnce, strategi rollout berubah menjadi `Recreate`, jadi ada downtime singkat saat upgrade. Gunakan storage ReadWriteMany untuk tetap rolling tanpa downtime.

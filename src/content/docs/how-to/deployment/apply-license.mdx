@@ -1,0 +1,24 @@
+---
+title: Apply a license
+description: Activate Secreto with the license key from the app owner.
+---
+
+Secreto requires a license key. Without a valid one, every route serves a maintenance page.
+
+## Where the key lives
+
+Put `LICENSE_KEY` in the Kubernetes secret the app reads (see [Configure the database](configure-database/) for the secret shape). If you update the secret:
+
+```bash
+kubectl -n secreto rollout restart deploy/secreto
+```
+
+## Get a key
+
+Contact `<contact>` (the app owner). Licensing is handled directly with them, not through the docs site.
+
+## Troubleshooting
+
+- **Maintenance page on every route**: the key is missing, invalid, or expired.
+- **Pod is Running but not serving**: this is expected with an invalid key; the pod stays up to serve the maintenance page.
+- **Key works after a restart**: confirm the deployment actually rolled out with `kubectl -n secreto rollout status deploy/secreto`.

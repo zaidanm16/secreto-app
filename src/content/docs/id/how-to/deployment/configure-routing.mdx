@@ -1,0 +1,51 @@
+---
+title: Konfigurasi routing
+description: Buka akses Secreto lewat Gateway API, Ingress, atau keduanya tidak.
+---
+
+Pilih tepat satu cara untuk mencapai Secreto. Chart bisa dipasang di cluster apa pun; routing bersifat opsional.
+
+## Cek apa yang tersedia di cluster
+
+```bash
+kubectl get gatewayclass   # controller Gateway API
+kubectl get ingressclass   # controller Ingress klasik
+```
+
+## Opsi 1: Gateway API (disarankan jika tersedia)
+
+```yaml
+gateway:
+  enabled: true
+  className: nginx   # eg, istio, nginx, traefik tergantung controller
+  hostname: secreto.example.com
+  tls:
+    enabled: true
+    secretName: secreto-tls
+```
+
+CRD saja tidak cukup: harus ada controller yang merekonsiliasinya. Jika tidak ada, install gagal dengan `no matches for kind "Gateway"` atau Gateway tertahan `Pending`.
+
+## Opsi 2: Ingress (controller lama)
+
+```yaml
+gateway:
+  enabled: false
+ingress:
+  enabled: true
+  className: nginx
+  host: secreto.example.com
+  tls:
+    enabled: true
+    secretName: secreto-tls
+```
+
+## Opsi 3: Tanpa keduanya
+
+Akses aplikasi dengan `kubectl port-forward` atau load balancer yang Anda kelola sendiri.
+
+## Catatan
+
+- Jangan aktifkan Gateway dan Ingress bersamaan: Gateway yang menang dan Ingress menambah path kedua yang konflik.
+- Biarkan TLS aktif. Kredensial dan cookie sesi melewatinya.
+- Dengan cert-manager, beri anotasi ClusterIssuer pada Gateway atau Ingress.

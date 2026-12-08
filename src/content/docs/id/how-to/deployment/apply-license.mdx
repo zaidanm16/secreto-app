@@ -1,0 +1,24 @@
+---
+title: Pasang lisensi
+description: Aktifkan Secreto dengan license key dari pemilik aplikasi.
+---
+
+Secreto membutuhkan license key. Tanpa key yang valid, setiap route menampilkan halaman maintenance.
+
+## Di mana key disimpan
+
+Letakkan `LICENSE_KEY` di secret Kubernetes yang dibaca aplikasi (lihat [Konfigurasi database](configure-database/) untuk bentuk secret-nya). Jika Anda memperbarui secret:
+
+```bash
+kubectl -n secreto rollout restart deploy/secreto
+```
+
+## Mendapatkan key
+
+Hubungi `<contact>` (pemilik aplikasi). Urusan lisensi ditangani langsung dengan mereka, bukan lewat situs dokumentasi.
+
+## Troubleshooting
+
+- **Halaman maintenance di semua route**: key hilang, tidak valid, atau kedaluwarsa.
+- **Pod Running tapi tidak melayani**: ini normal saat key tidak valid; pod tetap hidup untuk menyajikan halaman maintenance.
+- **Key baru berlaku setelah restart**: pastikan deployment benar-benar sudah di-rollout dengan `kubectl -n secreto rollout status deploy/secreto`.
