@@ -7,7 +7,12 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:locales": "node scripts/check-locales.mjs",
+    "check:safety": "node scripts/check-public-safety.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:file-types": "node scripts/check-file-types.mjs",
+    "check": "npm run check:locales && npm run check:safety && npm run check:links && npm run check:file-types && npm run build"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
