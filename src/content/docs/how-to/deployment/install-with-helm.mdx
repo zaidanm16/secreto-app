@@ -9,7 +9,7 @@ This page covers the Helm options; [Deploy Secreto with Helm](../../../tutorials
 
 - A Kubernetes cluster and `kubectl` access.
 - Helm 3.
-- The chart from `<chart-location>`.
+- The chart at `oci://ghcr.io/zaidanm16/secreto`.
 - PostgreSQL, or the CloudNativePG operator if you want the chart to create a cluster.
 - A license key from the app owner.
 
@@ -31,16 +31,16 @@ existingSecret: secreto
 ## Install
 
 ```bash
-helm repo add secreto <chart-location>
-helm repo update
-helm install secreto secreto/secreto \
+helm install secreto oci://ghcr.io/zaidanm16/secreto \
+  --version <version> \
   -f /tmp/secreto-values.yaml -n secreto --create-namespace
 ```
 
 ## Upgrade
 
 ```bash
-helm upgrade secreto secreto/secreto \
+helm upgrade secreto oci://ghcr.io/zaidanm16/secreto \
+  --version <version> \
   -f /tmp/secreto-values.yaml -n secreto
 ```
 

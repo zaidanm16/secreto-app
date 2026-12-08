@@ -14,7 +14,7 @@ berjalan; langkah lisensi adalah yang terakhir.
 - Database PostgreSQL beserta detail koneksinya.
 - License key dari pemilik aplikasi. Tanpanya semua halaman menampilkan
   halaman maintenance.
-- Chart dari `<chart-location>`. Image container-nya publik:
+- Chart dari `oci://ghcr.io/zaidanm16/secreto`. Image container-nya publik:
   `ghcr.io/zaidanm16/secreto`.
 
 ## Langkah
@@ -42,14 +42,10 @@ berjalan; langkah lisensi adalah yang terakhir.
 3. **Pasang chart.**
 
    ```bash
-   helm repo add secreto <chart-location>
-   helm repo update
-   helm install secreto secreto/secreto \
+   helm install secreto oci://ghcr.io/zaidanm16/secreto \
+     --version <version> \
      -f /tmp/secreto-values.yaml -n secreto
    ```
-
-   Jika chart dipublikasikan sebagai artifact OCI, gunakan
-   `helm install secreto oci://<chart-location>/secreto ...` sebagai gantinya.
 
 4. **Tunggu rollout selesai.**
 

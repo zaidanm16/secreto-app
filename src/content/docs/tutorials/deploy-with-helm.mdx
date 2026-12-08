@@ -14,7 +14,7 @@ the license step is the last one.
 - A PostgreSQL database and its connection details.
 - A license key from the app owner. Without it every route serves a
   maintenance page.
-- The chart from `<chart-location>`. The container image is public:
+- The chart at `oci://ghcr.io/zaidanm16/secreto`. The container image is public:
   `ghcr.io/zaidanm16/secreto`.
 
 ## Steps
@@ -42,14 +42,10 @@ the license step is the last one.
 3. **Install the chart.**
 
    ```bash
-   helm repo add secreto <chart-location>
-   helm repo update
-   helm install secreto secreto/secreto \
+   helm install secreto oci://ghcr.io/zaidanm16/secreto \
+     --version <version> \
      -f /tmp/secreto-values.yaml -n secreto
    ```
-
-   If the chart is published as an OCI artifact, use
-   `helm install secreto oci://<chart-location>/secreto ...` instead.
 
 4. **Wait for the rollout.**
 

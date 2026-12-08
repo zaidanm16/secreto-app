@@ -2,9 +2,8 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// Replace `example` with the GitHub owner/org before publishing.
-const SITE = 'https://example.github.io';
-const BASE = '/secreto-docs';
+const SITE = 'https://zaidanm16.github.io';
+const BASE = '/secreto-app';
 
 // https://astro.build/config
 export default defineConfig({
@@ -24,7 +23,7 @@ export default defineConfig({
 				{
 					icon: 'github',
 					label: 'GitHub',
-					href: 'https://github.com/example/secreto-docs',
+					href: 'https://github.com/zaidanm16/secreto-app',
 				},
 			],
 			customCss: ['./src/styles/custom.css'],

@@ -2,7 +2,7 @@
 
 Public documentation for Secreto, the environment variable manager for HashiCorp Vault and GitLab CI/CD.
 
-The site is built with [Astro Starlight](https://starlight.astro.build/) and published to GitHub Pages.
+The site is built with [Astro Starlight](https://starlight.astro.build/) and published to GitHub Pages at https://zaidanm16.github.io/secreto-app/ at https://zaidanm16.github.io/secreto-app/.
 
 ## Local development
 
