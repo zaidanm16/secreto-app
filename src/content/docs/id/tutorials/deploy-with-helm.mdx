@@ -14,7 +14,7 @@ berjalan; langkah lisensi adalah yang terakhir.
 - Database PostgreSQL beserta detail koneksinya.
 - License key dari pemilik aplikasi. Tanpanya semua halaman menampilkan
   halaman maintenance.
-- Chart dari `oci://ghcr.io/zaidanm16/secreto`. Image container-nya publik:
+- Chart dari `oci://ghcr.io/zaidanm16/secreto-chart`. Image container-nya publik:
   `ghcr.io/zaidanm16/secreto`.
 
 ## Langkah
@@ -42,7 +42,7 @@ berjalan; langkah lisensi adalah yang terakhir.
 3. **Pasang chart.**
 
    ```bash
-   helm install secreto oci://ghcr.io/zaidanm16/secreto \
+   helm install secreto oci://ghcr.io/zaidanm16/secreto-chart \
      --version <version> \
      -f /tmp/secreto-values.yaml -n secreto
    ```

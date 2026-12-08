@@ -14,7 +14,7 @@ the license step is the last one.
 - A PostgreSQL database and its connection details.
 - A license key from the app owner. Without it every route serves a
   maintenance page.
-- The chart at `oci://ghcr.io/zaidanm16/secreto`. The container image is public:
+- The chart at `oci://ghcr.io/zaidanm16/secreto-chart`. The container image is public:
   `ghcr.io/zaidanm16/secreto`.
 
 ## Steps
@@ -42,7 +42,7 @@ the license step is the last one.
 3. **Install the chart.**
 
    ```bash
-   helm install secreto oci://ghcr.io/zaidanm16/secreto \
+   helm install secreto oci://ghcr.io/zaidanm16/secreto-chart \
      --version <version> \
      -f /tmp/secreto-values.yaml -n secreto
    ```

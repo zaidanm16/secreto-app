@@ -9,7 +9,7 @@ Halaman ini membahas opsi Helm; [Deploy Secreto dengan Helm](../../../tutorials/
 
 - Cluster Kubernetes dan akses `kubectl`.
 - Helm 3.
-- Chart dari `oci://ghcr.io/zaidanm16/secreto`.
+- Chart dari `oci://ghcr.io/zaidanm16/secreto-chart`.
 - PostgreSQL, atau operator CloudNativePG jika ingin chart membuat cluster.
 - License key dari pemilik aplikasi.
 
@@ -31,7 +31,7 @@ existingSecret: secreto
 ## Install
 
 ```bash
-helm install secreto oci://ghcr.io/zaidanm16/secreto \
+helm install secreto oci://ghcr.io/zaidanm16/secreto-chart \
   --version <version> \
   -f /tmp/secreto-values.yaml -n secreto --create-namespace
 ```
@@ -39,7 +39,7 @@ helm install secreto oci://ghcr.io/zaidanm16/secreto \
 ## Upgrade
 
 ```bash
-helm upgrade secreto oci://ghcr.io/zaidanm16/secreto \
+helm upgrade secreto oci://ghcr.io/zaidanm16/secreto-chart \
   --version <version> \
   -f /tmp/secreto-values.yaml -n secreto
 ```
