@@ -1,0 +1,32 @@
+---
+title: Vault vs GitLab sebagai sumber ENV
+description: Kenapa Secreto bisa menyimpan variable di dua tempat dan bagaimana memilihnya.
+---
+
+Secreto mengelola environment variable yang tinggal di salah satu dari dua sistem:
+
+- **HashiCorp Vault** menyimpan secret terpusat, dialamatkan lewat path. Secreto menyusun path dari template seperti `{appName}/{environment}`.
+- **GitLab CI/CD** menyimpan variable di project, tempat pipeline memakainya.
+
+## Kenapa dua-duanya
+
+Tim sering menyimpan secret runtime di Vault dan variable pipeline di GitLab. Membaca dari satu tempat dan menulis ke yang lain adalah tugas Secreto, jadi Anda tidak perlu mengingat sistem mana yang menyimpan nilai apa.
+
+## Bagaimana sumber dipilih
+
+Sumber adalah pengaturan per environment, bukan per aplikasi:
+
+- Development, Staging, dan Production default ke Vault.
+- Hotfix default ke GitLab.
+- Admin bisa mengubahnya satu per satu di Pengaturan.
+
+Saat aplikasi ada di dua sistem, Dashboard menanyakan mana yang dibaca. Penyimpanan bisa ke Vault, GitLab, atau keduanya.
+
+## Yang khusus GitLab
+
+Mode blob `.env` **Frontend** dan pemicu pipeline opsional setelah menyimpan hanya masuk akal jika GitLab terlibat.
+
+## Terkait
+
+- [Konfigurasi koneksi](../how-to/users/configure-connections/)
+- [Pengaturan sistem](../reference/system-settings/)

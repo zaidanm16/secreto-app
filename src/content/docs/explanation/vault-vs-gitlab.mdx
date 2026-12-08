@@ -1,0 +1,32 @@
+---
+title: Vault vs GitLab as ENV sources
+description: Why Secreto can store variables in two places and how it chooses.
+---
+
+Secreto manages environment variables that live in one of two systems:
+
+- **HashiCorp Vault** keeps secrets centrally, addressed by path. Secreto builds the path from a template such as `{appName}/{environment}`.
+- **GitLab CI/CD** keeps variables on projects, where pipelines consume them.
+
+## Why both
+
+Teams often keep runtime secrets in Vault and pipeline variables in GitLab. Reading one place and writing the other is the job Secreto does, so you do not have to remember which system holds which value.
+
+## How the source is chosen
+
+The source is a per-environment setting, not a per-application one:
+
+- Development, Staging, and Production default to Vault.
+- Hotfix defaults to GitLab.
+- An Admin can change each one in Settings.
+
+When an application exists in both systems, the Dashboard asks which one to read. Saves go to Vault, GitLab, or both.
+
+## What is GitLab-specific
+
+The **Frontend** `.env` blob mode and the optional pipeline trigger after a save only make sense when GitLab is involved.
+
+## Related
+
+- [Configure connections](../how-to/users/configure-connections/)
+- [System settings](../reference/system-settings/)

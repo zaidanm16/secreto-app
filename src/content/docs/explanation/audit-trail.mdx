@@ -1,0 +1,31 @@
+---
+title: The audit trail
+description: What Secreto records and why before/after values matter.
+---
+
+Every ENV operation is written to an audit log: create, update, and delete, in Vault, GitLab, or both.
+
+## What an entry holds
+
+- When it happened and who did it.
+- The action, application, and environment.
+- The variables changed, with their before and after values.
+
+## Why before/after
+
+Knowing that `DB_HOST` changed is not enough when a deployment breaks. The before value lets you restore the old configuration, and the after value proves what is running now. That is also what makes the log sensitive: it can contain secrets.
+
+## Who sees what
+
+- Developers see their own entries.
+- Operational users see non-admin entries.
+- Admins see everything.
+
+## What it is not
+
+The audit log is a record of ENV operations, not a general application log or an alerting system. Pair it with your own monitoring if you need notifications.
+
+## Related
+
+- [Read audit logs](../how-to/users/read-audit-logs/)
+- [Roles and permissions](../reference/roles-and-permissions/)

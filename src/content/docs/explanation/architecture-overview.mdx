@@ -1,0 +1,32 @@
+---
+title: Architecture overview
+description: The parts Secreto is made of and how they talk to each other.
+---
+
+Secreto is a web application that sits between your browser, a PostgreSQL database, and the ENV sources you configure.
+
+```text
+Browser
+   |
+   v
+Secreto (Next.js web app)
+   |         |           |
+   v         v           v
+PostgreSQL  Vault      GitLab
+ app data   ENV data    ENV data
+```
+
+## The parts
+
+- **Browser**: the Dashboard, Compare, Search, Logs, Users, Settings, and Profile pages.
+- **Secreto**: a Next.js application (React, TypeScript, Tailwind CSS) that authenticates users, enforces permissions, and proxies ENV operations.
+- **PostgreSQL**: stores accounts, settings, and the audit log.
+- **Vault and GitLab**: the external systems that hold the ENV values. Secreto calls their APIs; they do not call Secreto.
+
+## How it is deployed
+
+Secreto ships as a container image and a Helm chart, so it runs on Kubernetes with a PostgreSQL database next to it. See [Install with Helm](../how-to/deployment/install-with-helm/).
+
+## Licensing
+
+The app requires a license key. Without a valid one it serves a maintenance page on every route; the image and chart themselves are public.

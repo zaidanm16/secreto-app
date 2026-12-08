@@ -1,0 +1,31 @@
+---
+title: Jejak audit
+description: Apa yang dicatat Secreto dan kenapa nilai sebelum/sesudah penting.
+---
+
+Setiap operasi ENV ditulis ke log audit: buat, ubah, dan hapus, di Vault, GitLab, atau keduanya.
+
+## Isi satu entri
+
+- Kapan terjadi dan siapa pelakunya.
+- Aksi, aplikasi, dan environment.
+- Variable yang berubah, beserta nilai sebelum dan sesudah.
+
+## Kenapa sebelum/sesudah
+
+Mengetahui bahwa `DB_HOST` berubah tidak cukup saat deployment rusak. Nilai sebelum memungkinkan Anda mengembalikan konfigurasi lama, dan nilai sesudah membuktikan apa yang berjalan sekarang. Itu juga yang membuat log sensitif: isinya bisa memuat secret.
+
+## Siapa melihat apa
+
+- Developer melihat entri miliknya sendiri.
+- Pengguna Operational melihat entri non-admin.
+- Admin melihat semuanya.
+
+## Apa yang bukan
+
+Log audit adalah catatan operasi ENV, bukan log aplikasi umum atau sistem alerting. Pasangkan dengan monitoring Anda sendiri jika butuh notifikasi.
+
+## Terkait
+
+- [Baca log audit](../how-to/users/read-audit-logs/)
+- [Peran dan izin](../reference/roles-and-permissions/)

@@ -1,0 +1,32 @@
+---
+title: Gambaran arsitektur
+description: Bagian-bagian Secreto dan bagaimana mereka saling bicara.
+---
+
+Secreto adalah aplikasi web yang berada di antara browser Anda, database PostgreSQL, dan sumber ENV yang Anda konfigurasi.
+
+```text
+Browser
+   |
+   v
+Secreto (aplikasi web Next.js)
+   |         |           |
+   v         v           v
+PostgreSQL  Vault      GitLab
+ data app   data ENV    data ENV
+```
+
+## Bagian-bagiannya
+
+- **Browser**: halaman Dashboard, Bandingkan, Cari, Log Audit, Pengguna, Pengaturan, dan Profile.
+- **Secreto**: aplikasi Next.js (React, TypeScript, Tailwind CSS) yang mengautentikasi pengguna, menegakkan izin, dan meneruskan operasi ENV.
+- **PostgreSQL**: menyimpan akun, pengaturan, dan log audit.
+- **Vault dan GitLab**: sistem eksternal yang menyimpan nilai ENV. Secreto memanggil API mereka; mereka tidak memanggil Secreto.
+
+## Cara di-deploy
+
+Secreto dirilis sebagai image container dan Helm chart, jadi berjalan di Kubernetes dengan database PostgreSQL di sampingnya. Lihat [Install dengan Helm](../how-to/deployment/install-with-helm/).
+
+## Lisensi
+
+Aplikasi membutuhkan license key. Tanpa key yang valid ia menyajikan halaman maintenance di setiap route; image dan chart-nya sendiri publik.

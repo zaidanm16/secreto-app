@@ -1,0 +1,34 @@
+---
+title: Security model
+description: How Secreto protects access to your ENV data.
+---
+
+This page explains the security behavior you can rely on as a user or operator.
+
+## Who can do what
+
+- **Roles** (Admin, Operational, Developer) set the baseline, and **per-app permissions** narrow it, optionally with glob patterns.
+- **Production access** can be restricted per user.
+- **Every ENV write** requires the user's 4-digit PIN, on top of the session.
+
+## Protecting your account
+
+- Passwords are stored hashed, never in plain text.
+- Sessions use a signed httpOnly cookie, so page scripts cannot read it.
+- Login is rate limited.
+
+## Protecting your data
+
+- Secreto only talks out to the Vault and GitLab APIs you configured. Neither system pushes into Secreto.
+- Connection tokens can be encrypted at rest with `SETTINGS_ENCRYPTION_KEY`.
+- Every ENV operation is recorded in the audit log with before and after values.
+
+## What this page does not cover
+
+Internal implementation details, the database schema, and license verification are deliberately not documented. Operators who need more can inspect the public container image and Helm chart.
+
+## Related
+
+- [Roles and permissions](../reference/roles-and-permissions/)
+- [The audit trail](audit-trail/)
+- [Architecture overview](architecture-overview/)
