@@ -1,0 +1,42 @@
+---
+title: Configure the database
+description: Point Secreto at PostgreSQL and generate the required keys.
+---
+
+Secreto stores its own data in PostgreSQL. It never creates or changes tables on its own unless you enable migrations.
+
+## Recommended: an existing secret
+
+Create a Kubernetes secret with these keys:
+
+| Key | Meaning |
+|---|---|
+| `DB_HOST`, `DB_PORT` | PostgreSQL address |
+| `DB_DATABASE`, `DB_USER`, `DB_PASSWORD` | Database credentials |
+| `JWT_SECRET_KEY` | Signs session tokens |
+| `SETTINGS_ENCRYPTION_KEY` | Encrypts connection tokens at rest (AES-256-GCM) |
+| `LICENSE_KEY` | License from the app owner |
+
+```bash
+kubectl -n secreto create secret generic secreto \
+  --from-literal=DB_HOST=postgres.example.com \
+  --from-literal=DB_PORT=5432 \
+  --from-literal=DB_DATABASE=secreto \
+  --from-literal=DB_USER=secreto \
+  --from-literal=DB_PASSWORD='<DB_PASSWORD>' \
+  --from-literal=JWT_SECRET_KEY="$(openssl rand -base64 48)" \
+  --from-literal=SETTINGS_ENCRYPTION_KEY="$(openssl rand -base64 48)" \
+  --from-literal=LICENSE_KEY='<YOUR_LICENSE_KEY>'
+```
+
+Then set `existingSecret: secreto` in your values file.
+
+## Alternatives
+
+- **Chart-managed secret**: fill `secret.jwtSecretKey`, `secret.settingsEncryptionKey`, and `secret.licenseKey` instead of `existingSecret`. Convenient for a local cluster, not for shared ones.
+- **CloudNativePG**: with the operator installed, set `postgresql.enabled=true` and `postgresql.password`. The chart creates a `Cluster` and the app secret.
+- **A database secret you already have**: set `postgresql.existingSecret` to a secret holding the `DB_*` keys.
+
+## Next
+
+Run the migrations: [Run migrations](../run-migrations/).

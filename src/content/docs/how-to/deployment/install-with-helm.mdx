@@ -1,0 +1,60 @@
+---
+title: Install with Helm
+description: Install and upgrade Secreto on Kubernetes with the public chart.
+---
+
+This page covers the Helm options; [Deploy Secreto with Helm](../../../tutorials/deploy-with-helm/) is the guided first run.
+
+## Prerequisites
+
+- A Kubernetes cluster and `kubectl` access.
+- Helm 3.
+- The chart from `<chart-location>`.
+- PostgreSQL, or the CloudNativePG operator if you want the chart to create a cluster.
+- A license key from the app owner.
+
+## Prepare values
+
+Copy the chart's `values.yaml` to a file outside the repository, for example `/tmp/secreto-values.yaml`, and set the image:
+
+```yaml
+image:
+  registry: ghcr.io
+  repository: zaidanm16/secreto
+  tag: "<version>"
+
+existingSecret: secreto
+```
+
+`existingSecret` is the recommended way to keep credentials out of Helm. See [Configure the database](../configure-database/) for the required keys.
+
+## Install
+
+```bash
+helm repo add secreto <chart-location>
+helm repo update
+helm install secreto secreto/secreto \
+  -f /tmp/secreto-values.yaml -n secreto --create-namespace
+```
+
+## Upgrade
+
+```bash
+helm upgrade secreto secreto/secreto \
+  -f /tmp/secreto-values.yaml -n secreto
+```
+
+## Verify
+
+```bash
+kubectl -n secreto rollout status deploy/secreto
+kubectl -n secreto get pods
+```
+
+The pod becomes Ready only when the database is reachable and the GitLab cache is warm.
+
+## Next
+
+- [Configure the database](../configure-database/)
+- [Configure routing](../configure-routing/)
+- [Helm values reference](../../../reference/helm-values/)

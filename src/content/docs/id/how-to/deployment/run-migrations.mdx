@@ -1,0 +1,32 @@
+---
+title: Jalankan migrasi
+description: Terapkan skema database sebelum pemakaian pertama dan saat upgrade.
+---
+
+Secreto membawa migrasi SQL berversi. Aplikasi tidak pernah mengubah skema diam-diam: migrasi hanya berjalan saat Anda memintanya.
+
+## Disarankan: biarkan chart menerapkannya
+
+Setel satu nilai pada install pertama, atau pada upgrade yang membawa migrasi baru:
+
+```yaml
+autoMigrate: true
+```
+
+Saat startup aplikasi menerapkan setiap file yang belum dijalankan dari direktori `migrations/` bawaannya, berurutan menurut nama file. Aman untuk lebih dari satu pod karena memakai advisory lock PostgreSQL. Jika Anda lebih suka migrasi hanya terjadi saat deploy, kembalikan ke `false` setelahnya.
+
+## Yang terjadi
+
+- Setiap file yang diterapkan dicatat di `schema_migrations`.
+- Menjalankan ulang tidak berefek: file yang sudah diterapkan dilewati.
+- Jangan pernah mengedit migrasi yang sudah diterapkan. Rilis baru menambah file bernomor baru.
+
+## Opsi manual
+
+Jika Anda punya file SQL dari sebuah rilis, terapkan berurutan dengan `psql`:
+
+```bash
+psql -h <DB_HOST> -U <DB_USER> -d <DB_DATABASE> -f <file>.sql
+```
+
+Periksa tabel `schema_migrations` setelahnya untuk memastikan apa yang sudah diterapkan.

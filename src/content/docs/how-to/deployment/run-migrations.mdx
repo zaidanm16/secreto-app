@@ -1,0 +1,32 @@
+---
+title: Run migrations
+description: Apply the database schema before first use and on upgrades.
+---
+
+Secreto ships versioned SQL migrations. The app never changes the schema silently: migrations run only when you ask for them.
+
+## Recommended: let the chart apply them
+
+Set one value on the first install, or on an upgrade that includes new migrations:
+
+```yaml
+autoMigrate: true
+```
+
+On startup the app applies every pending file from its bundled `migrations/` directory, in filename order. It is safe with more than one pod because it uses PostgreSQL advisory locks. If you prefer migrations to happen at deploy time only, set it back to `false` afterwards.
+
+## What happens
+
+- Each applied file is recorded in `schema_migrations`.
+- Re-running is a no-op: already applied files are skipped.
+- Never edit an applied migration. A release adds a new numbered file instead.
+
+## Manual option
+
+If you have the SQL files from a release, apply them in order with `psql`:
+
+```bash
+psql -h <DB_HOST> -U <DB_USER> -d <DB_DATABASE> -f <file>.sql
+```
+
+Check the `schema_migrations` table afterwards to confirm what was applied.

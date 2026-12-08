@@ -1,0 +1,42 @@
+---
+title: Konfigurasi database
+description: Hubungkan Secreto ke PostgreSQL dan buat key yang dibutuhkan.
+---
+
+Secreto menyimpan datanya sendiri di PostgreSQL. Aplikasi tidak membuat atau mengubah tabel sendiri kecuali Anda mengaktifkan migrasi.
+
+## Disarankan: secret yang sudah ada
+
+Buat secret Kubernetes dengan key berikut:
+
+| Key | Arti |
+|---|---|
+| `DB_HOST`, `DB_PORT` | Alamat PostgreSQL |
+| `DB_DATABASE`, `DB_USER`, `DB_PASSWORD` | Kredensial database |
+| `JWT_SECRET_KEY` | Menandatangani token sesi |
+| `SETTINGS_ENCRYPTION_KEY` | Mengenkripsi token koneksi saat disimpan (AES-256-GCM) |
+| `LICENSE_KEY` | Lisensi dari pemilik aplikasi |
+
+```bash
+kubectl -n secreto create secret generic secreto \
+  --from-literal=DB_HOST=postgres.example.com \
+  --from-literal=DB_PORT=5432 \
+  --from-literal=DB_DATABASE=secreto \
+  --from-literal=DB_USER=secreto \
+  --from-literal=DB_PASSWORD='<DB_PASSWORD>' \
+  --from-literal=JWT_SECRET_KEY="$(openssl rand -base64 48)" \
+  --from-literal=SETTINGS_ENCRYPTION_KEY="$(openssl rand -base64 48)" \
+  --from-literal=LICENSE_KEY='<YOUR_LICENSE_KEY>'
+```
+
+Lalu setel `existingSecret: secreto` di values file Anda.
+
+## Alternatif
+
+- **Secret yang dikelola chart**: isi `secret.jwtSecretKey`, `secret.settingsEncryptionKey`, dan `secret.licenseKey` alih-alih `existingSecret`. Praktis untuk cluster lokal, tidak untuk yang dipakai bersama.
+- **CloudNativePG**: dengan operator terpasang, setel `postgresql.enabled=true` dan `postgresql.password`. Chart membuat `Cluster` dan secret aplikasi.
+- **Secret database yang sudah Anda punya**: setel `postgresql.existingSecret` ke secret yang berisi key `DB_*`.
+
+## Selanjutnya
+
+Jalankan migrasi: [Jalankan migrasi](../run-migrations/).

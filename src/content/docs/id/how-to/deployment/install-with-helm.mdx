@@ -1,0 +1,60 @@
+---
+title: Install dengan Helm
+description: Pasang dan upgrade Secreto di Kubernetes dengan chart publik.
+---
+
+Halaman ini membahas opsi Helm; [Deploy Secreto dengan Helm](../../../tutorials/deploy-with-helm/) adalah panduan pertama.
+
+## Prasyarat
+
+- Cluster Kubernetes dan akses `kubectl`.
+- Helm 3.
+- Chart dari `<chart-location>`.
+- PostgreSQL, atau operator CloudNativePG jika ingin chart membuat cluster.
+- License key dari pemilik aplikasi.
+
+## Menyiapkan values
+
+Salin `values.yaml` chart ke file di luar repository, misalnya `/tmp/secreto-values.yaml`, dan setel image:
+
+```yaml
+image:
+  registry: ghcr.io
+  repository: zaidanm16/secreto
+  tag: "<version>"
+
+existingSecret: secreto
+```
+
+`existingSecret` adalah cara yang disarankan agar kredensial tidak masuk ke Helm. Lihat [Konfigurasi database](../configure-database/) untuk key yang dibutuhkan.
+
+## Install
+
+```bash
+helm repo add secreto <chart-location>
+helm repo update
+helm install secreto secreto/secreto \
+  -f /tmp/secreto-values.yaml -n secreto --create-namespace
+```
+
+## Upgrade
+
+```bash
+helm upgrade secreto secreto/secreto \
+  -f /tmp/secreto-values.yaml -n secreto
+```
+
+## Verifikasi
+
+```bash
+kubectl -n secreto rollout status deploy/secreto
+kubectl -n secreto get pods
+```
+
+Pod baru Ready saat database bisa dijangkau dan cache GitLab sudah hangat.
+
+## Selanjutnya
+
+- [Konfigurasi database](../configure-database/)
+- [Konfigurasi routing](../configure-routing/)
+- [Referensi Helm values](../../../reference/helm-values/)
