@@ -1,40 +1,73 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Secreto documentation
+description: Learn to use Secreto and deploy it on Kubernetes.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
+  title: Secreto
+  tagline: Manage environment variables across HashiCorp Vault and GitLab CI/CD.
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Get started
+      link: tutorials/getting-started/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
-      variant: minimal
+    - text: Deploy Secreto
+      link: tutorials/deploy-with-helm/
+      icon: rocket
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
-## Next steps
+## For users
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+<CardGrid>
+	<LinkCard
+		title="Manage ENV variables"
+		href="how-to/users/manage-env-variables/"
+		description="Read, edit, save, and delete variables in Vault or GitLab."
+	/>
+	<LinkCard
+		title="Compare environments"
+		href="how-to/users/compare-environments/"
+		description="Diff 2 to 3 environments and merge selected variables."
+	/>
+	<LinkCard
+		title="Search ENV"
+		href="how-to/users/search-env/"
+		description="Find variables across applications and export the results."
+	/>
+	<LinkCard
+		title="Read audit logs"
+		href="how-to/users/read-audit-logs/"
+		description="Trace who changed what, with before and after values."
+	/>
 </CardGrid>
+
+## For deployers
+
+<CardGrid>
+	<LinkCard
+		title="Install with Helm"
+		href="how-to/deployment/install-with-helm/"
+		description="Run Secreto on Kubernetes from the public image and chart."
+	/>
+	<LinkCard
+		title="Configure the database"
+		href="how-to/deployment/configure-database/"
+		description="Point Secreto at PostgreSQL and run the migrations."
+	/>
+	<LinkCard
+		title="Configure routing"
+		href="how-to/deployment/configure-routing/"
+		description="Expose Secreto through Gateway API or Ingress."
+	/>
+	<LinkCard
+		title="Apply a license"
+		href="how-to/deployment/apply-license/"
+		description="Activate your instance with the key from the app owner."
+	/>
+</CardGrid>
+
+## License
+
+Secreto requires a license key to use. The container image and Helm chart are
+public, so you can deploy first, but every route serves a maintenance page until
+a valid key is installed. Contact the app owner to request one.

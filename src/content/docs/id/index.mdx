@@ -1,0 +1,74 @@
+---
+title: Dokumentasi Secreto
+description: Pelajari cara memakai Secreto dan men-deploy-nya di Kubernetes.
+template: splash
+hero:
+  title: Secreto
+  tagline: Kelola environment variable di HashiCorp Vault dan GitLab CI/CD.
+  actions:
+    - text: Mulai
+      link: tutorials/getting-started/
+      icon: right-arrow
+    - text: Deploy Secreto
+      link: tutorials/deploy-with-helm/
+      icon: rocket
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+## Untuk pengguna
+
+<CardGrid>
+	<LinkCard
+		title="Kelola ENV variable"
+		href="how-to/users/manage-env-variables/"
+		description="Baca, edit, simpan, dan hapus variable di Vault atau GitLab."
+	/>
+	<LinkCard
+		title="Bandingkan environment"
+		href="how-to/users/compare-environments/"
+		description="Bandingkan 2 sampai 3 environment dan gabungkan variable terpilih."
+	/>
+	<LinkCard
+		title="Cari ENV"
+		href="how-to/users/search-env/"
+		description="Temukan variable di semua aplikasi dan ekspor hasilnya."
+	/>
+	<LinkCard
+		title="Baca audit log"
+		href="how-to/users/read-audit-logs/"
+		description="Telusuri siapa mengubah apa, lengkap dengan nilai sebelum dan sesudah."
+	/>
+</CardGrid>
+
+## Untuk deployer
+
+<CardGrid>
+	<LinkCard
+		title="Install dengan Helm"
+		href="how-to/deployment/install-with-helm/"
+		description="Jalankan Secreto di Kubernetes dari image dan chart publik."
+	/>
+	<LinkCard
+		title="Konfigurasi database"
+		href="how-to/deployment/configure-database/"
+		description="Hubungkan Secreto ke PostgreSQL dan jalankan migrasi."
+	/>
+	<LinkCard
+		title="Konfigurasi routing"
+		href="how-to/deployment/configure-routing/"
+		description="Buka akses Secreto lewat Gateway API atau Ingress."
+	/>
+	<LinkCard
+		title="Pasang lisensi"
+		href="how-to/deployment/apply-license/"
+		description="Aktifkan instance Anda dengan key dari pemilik aplikasi."
+	/>
+</CardGrid>
+
+## Lisensi
+
+Secreto membutuhkan license key untuk dipakai. Image container dan Helm chart
+tersedia publik, jadi Anda bisa deploy lebih dulu, tetapi semua halaman akan
+menampilkan halaman maintenance sampai key yang valid terpasang. Hubungi
+pemilik aplikasi untuk memintanya.
