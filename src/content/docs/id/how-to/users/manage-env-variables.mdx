@@ -1,0 +1,43 @@
+---
+title: Kelola ENV variable
+description: Baca, edit, simpan, dan hapus environment variable sebuah aplikasi.
+---
+
+Gunakan Dashboard untuk setiap perubahan environment variable sebuah aplikasi.
+
+## Membaca variable
+
+1. Masukkan nama aplikasi dan pilih environment.
+2. Tekan **Get**.
+3. Jika aplikasi ada di Vault dan GitLab sekaligus, pilih sumbernya di dialog.
+
+## Mengedit variable
+
+- **Tampilan editor** memberi Anda editor kode dengan nomor baris, find, dan
+  replace. Paling cocok untuk menempel seluruh file `.env`.
+- **Tampilan form** mengedit satu variable sekaligus. Paling cocok untuk
+  mengubah satu nilai.
+- Centang **Frontend** saat aplikasi menyimpan file `.env` lengkap. Setelah
+  menyimpan, Anda bisa memicu pipeline GitLab-nya dari dialog konfirmasi.
+
+## Menyimpan
+
+1. Tekan **Simpan**.
+2. Masukkan PIN 4 digit Anda.
+3. Pilih target: **Vault**, **GitLab**, atau **keduanya**.
+
+Penyimpanan ditolak jika ada key duplikat, nilai berakhir dengan spasi, atau
+tidak ada perubahan.
+
+## Menghapus
+
+1. Pilih aplikasi dan environment.
+2. Tekan **Hapus** dan konfirmasi dengan PIN.
+
+Menghapus akan membuang variable untuk aplikasi dan environment itu dari sumber
+yang dipilih. Tidak ada undo, jadi periksa environment-nya dulu.
+
+## Terkait
+
+- [Bandingkan environment](compare-environments/) untuk memindahkan nilai antar
+  environment daripada mengeditnya manual.

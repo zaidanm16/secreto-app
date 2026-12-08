@@ -1,0 +1,43 @@
+---
+title: Manage ENV variables
+description: Read, edit, save, and delete an application's environment variables.
+---
+
+Use the Dashboard for every change to an application's environment variables.
+
+## Read variables
+
+1. Enter the application name and pick an environment.
+2. Press **Get**.
+3. If the app exists in both Vault and GitLab, choose the source in the dialog.
+
+## Edit variables
+
+- **Editor view** gives you a code editor with line numbers, find, and
+  replace. It is best for pasting a whole `.env` file.
+- **Form view** edits one variable at a time. It is best for changing a single
+  value.
+- Check **Frontend** when the application stores a complete `.env` file. After
+  saving you can trigger its GitLab pipeline from the confirmation dialog.
+
+## Save
+
+1. Press **Save**.
+2. Enter your 4-digit PIN.
+3. Choose the target: **Vault**, **GitLab**, or **both**.
+
+Saves are rejected when a key is duplicated, a value has trailing spaces, or
+nothing changed.
+
+## Delete
+
+1. Select the application and environment.
+2. Press **Delete** and confirm with your PIN.
+
+Deleting removes the variables for that application and environment from the
+chosen source. There is no undo, so check the environment first.
+
+## Related
+
+- [Compare environments](compare-environments/) to move values between
+  environments instead of editing them by hand.

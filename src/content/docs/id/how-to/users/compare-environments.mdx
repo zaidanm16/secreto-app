@@ -1,0 +1,36 @@
+---
+title: Bandingkan environment
+description: Bandingkan 2 sampai 3 environment dan gabungkan variable terpilih ke target.
+---
+
+Halaman Bandingkan menampilkan aplikasi yang sama di beberapa environment secara
+berdampingan.
+
+## Membandingkan
+
+1. Buka **Bandingkan Env** dari sidebar dan pilih aplikasinya.
+2. Tambah 2 atau 3 environment. Setiap kolom memuat variable environment itu.
+3. Baca hasilnya: ringkasan menghitung variable yang dibandingkan, berbeda,
+   tidak ada, dan sama, dan diff menyorot tiap baris.
+
+Developer tidak bisa menambah Production, dan hanya pengguna dengan akses
+production yang bisa menggabungkan ke sana.
+
+## Menggabungkan variable terpilih
+
+1. Pilih variable yang ingin dibawa.
+2. Pilih environment target.
+3. Konfirmasi dengan PIN.
+
+Penggabungan menulis nilai terpilih ke target. Variable yang sudah ada akan
+ditimpa, jadi periksa pilihan sebelum konfirmasi.
+
+## Kapan dipakai
+
+Pakai Bandingkan saat mempromosikan konfigurasi yang sudah jalan dari
+Development ke Staging, atau saat mencari kenapa Staging berbeda dari
+Production.
+
+## Terkait
+
+- [Kelola ENV variable](manage-env-variables/) untuk mengedit satu environment.

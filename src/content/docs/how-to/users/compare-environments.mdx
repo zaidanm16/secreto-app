@@ -1,0 +1,35 @@
+---
+title: Compare environments
+description: Diff 2 to 3 environments and merge selected variables into a target.
+---
+
+The Compare page shows the same application across environments side by side.
+
+## Compare
+
+1. Open **Compare** from the sidebar and pick the application.
+2. Add 2 or 3 environments. Each column loads that environment's variables.
+3. Read the result: the summary counts compared, different, missing, and same
+   variables, and the diff highlights each row.
+
+Developers cannot add Production, and only users with production access can
+merge into it.
+
+## Merge selected variables
+
+1. Select the variables you want to carry over.
+2. Choose the target environment.
+3. Confirm with your PIN.
+
+The merge writes the selected values into the target. Variables that already
+exist are overwritten, so review the selection before confirming.
+
+## When to use it
+
+Use Compare when promoting a working configuration from Development to
+Staging, or when checking why Staging behaves differently from Production.
+
+## Related
+
+- [Manage ENV variables](manage-env-variables/) for editing a single
+  environment.
