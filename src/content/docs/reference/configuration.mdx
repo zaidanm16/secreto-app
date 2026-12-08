@@ -1,0 +1,20 @@
+---
+title: Configuration
+description: Environment variables the Secreto server reads.
+---
+
+| Variable | Required | Meaning |
+|---|---|---|
+| `DB_HOST`, `DB_PORT` | Yes | PostgreSQL address |
+| `DB_DATABASE`, `DB_USER`, `DB_PASSWORD` | Yes | Database credentials |
+| `JWT_SECRET_KEY` | Yes | Signs session tokens. Generate with `openssl rand -base64 48`. |
+| `SETTINGS_ENCRYPTION_KEY` | Recommended | Encrypts connection tokens at rest (AES-256-GCM). Empty disables encryption; plaintext values re-encrypt on their next save once the key exists. |
+| `LICENSE_KEY` | Yes, to use the app | Provided by the app owner. Missing, invalid, or expired keys serve the maintenance page. |
+| `SUPER_ADMIN_USERNAME` | No | The protected super admin's username. The default comes from the deployment. |
+| `NEXT_PUBLIC_ENABLE_GITLAB_ENV_UPDATE` | No | Toggles GitLab ENV updates in the browser client. `NEXT_PUBLIC_*` values are inlined at build time, so a runtime override does not reach already-built client code. |
+
+Never commit real values. Put them in a Kubernetes secret and reference it with `existingSecret`; see [Configure the database](../how-to/deployment/configure-database/).
+
+## Precedence
+
+The app reads its configuration from the environment. The Helm chart passes `extraEnv` entries through, so a deployment-level value can override a chart default.

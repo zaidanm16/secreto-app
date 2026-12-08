@@ -1,0 +1,31 @@
+---
+title: Roles and permissions
+description: What each Secreto role can do.
+---
+
+Secreto has three roles, plus per-app permissions layered on top.
+
+| Capability | Admin | Operational | Developer |
+|---|---|---|---|
+| View ENV | Yes | Yes | Yes, except Production |
+| Create / update / delete ENV | Yes | Yes | No |
+| Manage users | Yes | No | No |
+| Change system settings | Yes | No | No |
+| See all audit entries | Yes | No, only non-admin entries | No, only own entries |
+
+## Per-app permissions
+
+A role sets the baseline. Each user also gets application permissions, which can use glob patterns such as `backend-*`, together with the operations and environments they allow. **All applications** covers every app.
+
+## Production access
+
+Production can be restricted per user. A Developer never gets it; an Operational or Admin user gets it only when the account is allowed.
+
+## PIN
+
+Every ENV write (create, update, delete) requires the user's 4-digit PIN, whatever the role.
+
+## Related
+
+- [Manage users](../../how-to/users/manage-users/)
+- [Security model](../../explanation/security-model/)

@@ -1,0 +1,32 @@
+---
+title: Pengaturan sistem
+description: Semua opsi di halaman Pengaturan.
+---
+
+Pengaturan tersedia untuk Admin.
+
+## Konfigurasi environment
+
+| Pengaturan | Arti |
+|---|---|
+| Sumber ENV | Vault atau GitLab, dipilih per environment. Development, Staging, dan Production default ke Vault; Hotfix default ke GitLab. |
+| Koneksi | Satu atau lebih koneksi Vault dan GitLab; satu tiap jenis yang aktif. |
+| Path ENV | Template path Vault memakai `{appName}` dan `{environment}`. |
+| Path environment | Segmen path yang dipakai tiap environment, misalnya Production → `prod`. |
+| Alias environment | Nama tambahan yang dipetakan ke environment kanonik, misalnya `dev` → `development`. |
+| Deteksi aplikasi | Dari mana daftar nama aplikasi berasal. Nilai ENV tetap dari sumber yang dipilih. |
+
+GitLab tidak bisa dipilih sebelum ada koneksi, dan koneksi GitLab terakhir yang dipakai tidak bisa dihapus.
+
+## Koneksi
+
+Tambah, edit, aktifkan, uji, dan hapus koneksi Vault dan GitLab. Status kesehatan ditampilkan per koneksi.
+
+## Antarmuka
+
+- **Pintasan**: lihat dan sesuaikan pintasan keyboard.
+- **Branding**: judul, subjudul, logo, dan warna latar logo halaman login.
+
+## Terkait
+
+- [Konfigurasi koneksi](../../how-to/users/configure-connections/)

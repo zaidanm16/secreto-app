@@ -1,0 +1,18 @@
+---
+title: Health endpoints
+description: How Kubernetes probes Secreto.
+---
+
+| Probe | Target | Meaning |
+|---|---|---|
+| Liveness | TCP port 3000 | The process is up and serving |
+| Readiness | HTTP `GET /api/health/ready` | The app can actually serve traffic |
+
+## Why liveness is a TCP check
+
+An HTTP liveness probe would fail with 503 while the license is invalid, and Kubernetes would restart the pod in a loop, turning the maintenance page into connection refused. The TCP probe keeps the pod alive and serving the maintenance page, which is the intended behavior during a license lapse.
+
+## Readiness
+
+- Returns 503 while the GitLab cache is warming or the database is unreachable, so a pod joins the Service only when it can serve.
+- Returns 200 immediately with an invalid license: there is no cache to warm and its only job is the maintenance page.

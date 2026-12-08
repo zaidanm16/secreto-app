@@ -1,0 +1,32 @@
+---
+title: System settings
+description: Every option on the Settings page.
+---
+
+Settings is available to Admins.
+
+## Environment configuration
+
+| Setting | Meaning |
+|---|---|
+| ENV source | Vault or GitLab, chosen per environment. Development, Staging, and Production default to Vault; Hotfix defaults to GitLab. |
+| Connections | One or more Vault and GitLab connections; one of each is active. |
+| ENV path | Vault path template using `{appName}` and `{environment}`. |
+| Environment paths | The path segment used for each environment, for example Production → `prod`. |
+| Environment aliases | Extra names mapped to a canonical environment, for example `dev` → `development`. |
+| Application discovery | Where the application name list comes from. ENV values still come from the selected source. |
+
+GitLab cannot be selected before a connection exists, and the last GitLab connection in use cannot be removed.
+
+## Connections
+
+Add, edit, activate, test, and delete Vault and GitLab connections. Health status is shown per connection.
+
+## Interface
+
+- **Shortcuts**: view and customize keyboard shortcuts.
+- **Branding**: login page title, subtitle, logo, and logo background color.
+
+## Related
+
+- [Configure connections](../../how-to/users/configure-connections/)

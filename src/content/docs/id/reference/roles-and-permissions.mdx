@@ -1,0 +1,31 @@
+---
+title: Peran dan izin
+description: Apa yang bisa dilakukan tiap peran Secreto.
+---
+
+Secreto punya tiga peran, ditambah izin per aplikasi di atasnya.
+
+| Kemampuan | Admin | Operational | Developer |
+|---|---|---|---|
+| Lihat ENV | Ya | Ya | Ya, kecuali Production |
+| Buat / ubah / hapus ENV | Ya | Ya | Tidak |
+| Kelola pengguna | Ya | Tidak | Tidak |
+| Ubah pengaturan sistem | Ya | Tidak | Tidak |
+| Lihat semua entri audit | Ya | Tidak, hanya entri non-admin | Tidak, hanya milik sendiri |
+
+## Izin per aplikasi
+
+Peran menetapkan dasar. Tiap pengguna juga mendapat izin aplikasi, yang bisa memakai pola glob seperti `backend-*`, beserta operasi dan environment yang diizinkan. **Semua Aplikasi** mencakup semuanya.
+
+## Akses Production
+
+Production bisa dibatasi per pengguna. Developer tidak pernah mendapatkannya; pengguna Operational atau Admin hanya mendapatkannya jika akunnya diizinkan.
+
+## PIN
+
+Setiap penulisan ENV (buat, ubah, hapus) membutuhkan PIN 4 digit pengguna, apa pun perannya.
+
+## Terkait
+
+- [Kelola pengguna](../../how-to/users/manage-users/)
+- [Model keamanan](../../explanation/security-model/)

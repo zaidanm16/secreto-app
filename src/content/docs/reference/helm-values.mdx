@@ -1,0 +1,28 @@
+---
+title: Helm values
+description: The chart values you are most likely to set.
+---
+
+This is a summary. The chart's `values.yaml` is the complete list with defaults.
+
+| Value | Default | Use it to |
+|---|---|---|
+| `image.registry` | `ghcr.io` | Registry that holds the image |
+| `image.repository` | `zaidanm16/secreto` | Image path |
+| `image.tag` | Chart version | Pin a release |
+| `existingSecret` | `""` | Read all credentials from an existing secret (recommended) |
+| `secret.*` | empty | Let the chart create the secret instead |
+| `gateway.enabled` | `true` | Create Gateway API resources |
+| `gateway.className` | `nginx` | Match your GatewayClass |
+| `gateway.hostname` | `secreto.example.com` | Public hostname |
+| `gateway.tls.enabled` | `false` | Add an HTTPS listener |
+| `ingress.enabled` | `false` | Use a classic Ingress instead |
+| `ingress.host` | `secreto.example.com` | Ingress hostname |
+| `postgresql.enabled` | `false` | Let the chart create a CloudNativePG cluster |
+| `persistence.enabled` | `false` | Keep caches across restarts |
+| `autoMigrate` | `false` | Apply pending SQL migrations on startup |
+| `replicaCount` | `1` | Keep at 1: rate limiting and cache locks are in-memory |
+
+## Full reference
+
+Use the public chart repository's `values.yaml` and its `README.md` for every option, including resources, scheduling, pull secrets, and PostgreSQL settings.

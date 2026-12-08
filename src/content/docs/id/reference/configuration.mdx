@@ -1,0 +1,20 @@
+---
+title: Konfigurasi
+description: Variabel environment yang dibaca server Secreto.
+---
+
+| Variabel | Wajib | Arti |
+|---|---|---|
+| `DB_HOST`, `DB_PORT` | Ya | Alamat PostgreSQL |
+| `DB_DATABASE`, `DB_USER`, `DB_PASSWORD` | Ya | Kredensial database |
+| `JWT_SECRET_KEY` | Ya | Menandatangani token sesi. Buat dengan `openssl rand -base64 48`. |
+| `SETTINGS_ENCRYPTION_KEY` | Disarankan | Mengenkripsi token koneksi saat disimpan (AES-256-GCM). Kosong menonaktifkan enkripsi; nilai plaintext dienkripsi ulang saat disimpan berikutnya setelah key ada. |
+| `LICENSE_KEY` | Ya, untuk memakai aplikasi | Diberikan pemilik aplikasi. Key yang hilang, tidak valid, atau kedaluwarsa menampilkan halaman maintenance. |
+| `SUPER_ADMIN_USERNAME` | Tidak | Nama pengguna super admin yang dilindungi. Nilai default mengikuti deployment. |
+| `NEXT_PUBLIC_ENABLE_GITLAB_ENV_UPDATE` | Tidak | Mengatur pembaruan ENV GitLab di client browser. Nilai `NEXT_PUBLIC_*` di-inline saat build, jadi override runtime tidak sampai ke kode client yang sudah dibangun. |
+
+Jangan pernah commit nilai asli. Simpan di secret Kubernetes dan rujuk lewat `existingSecret`; lihat [Konfigurasi database](../how-to/deployment/configure-database/).
+
+## Prioritas
+
+Aplikasi membaca konfigurasi dari environment. Chart Helm meneruskan entri `extraEnv`, jadi nilai di level deployment bisa menimpa default chart.

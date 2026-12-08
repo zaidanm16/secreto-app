@@ -1,0 +1,28 @@
+---
+title: Helm values
+description: Values chart yang paling mungkin Anda setel.
+---
+
+Ini ringkasan. `values.yaml` chart adalah daftar lengkap beserta default-nya.
+
+| Value | Default | Gunanya |
+|---|---|---|
+| `image.registry` | `ghcr.io` | Registry tempat image disimpan |
+| `image.repository` | `zaidanm16/secreto` | Path image |
+| `image.tag` | Versi chart | Pin satu rilis |
+| `existingSecret` | `""` | Baca semua kredensial dari secret yang sudah ada (disarankan) |
+| `secret.*` | kosong | Biarkan chart membuat secret-nya |
+| `gateway.enabled` | `true` | Buat resource Gateway API |
+| `gateway.className` | `nginx` | Sesuaikan dengan GatewayClass Anda |
+| `gateway.hostname` | `secreto.example.com` | Hostname publik |
+| `gateway.tls.enabled` | `false` | Tambah listener HTTPS |
+| `ingress.enabled` | `false` | Pakai Ingress klasik sebagai gantinya |
+| `ingress.host` | `secreto.example.com` | Hostname Ingress |
+| `postgresql.enabled` | `false` | Biarkan chart membuat cluster CloudNativePG |
+| `persistence.enabled` | `false` | Simpan cache antar restart |
+| `autoMigrate` | `false` | Terapkan migrasi SQL yang tertunda saat startup |
+| `replicaCount` | `1` | Biarkan 1: rate limit dan cache lock ada di memori |
+
+## Referensi lengkap
+
+Gunakan `values.yaml` dan `README.md` di repository chart publik untuk semua opsi, termasuk resources, scheduling, pull secret, dan pengaturan PostgreSQL.
