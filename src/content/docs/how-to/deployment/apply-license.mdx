@@ -7,7 +7,7 @@ Secreto requires a license key. Without a valid one, every route serves a mainte
 
 ## Where the key lives
 
-Put `LICENSE_KEY` in the Kubernetes secret the app reads (see [Configure the database](configure-database/) for the secret shape). If you update the secret:
+Put `LICENSE_KEY` in the Kubernetes secret the app reads (see [Configure the database](../configure-database/) for the secret shape). If you update the secret:
 
 ```bash
 kubectl -n secreto rollout restart deploy/secreto

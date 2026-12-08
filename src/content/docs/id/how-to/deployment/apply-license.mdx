@@ -7,7 +7,7 @@ Secreto membutuhkan license key. Tanpa key yang valid, setiap route menampilkan 
 
 ## Di mana key disimpan
 
-Letakkan `LICENSE_KEY` di secret Kubernetes yang dibaca aplikasi (lihat [Konfigurasi database](configure-database/) untuk bentuk secret-nya). Jika Anda memperbarui secret:
+Letakkan `LICENSE_KEY` di secret Kubernetes yang dibaca aplikasi (lihat [Konfigurasi database](../configure-database/) untuk bentuk secret-nya). Jika Anda memperbarui secret:
 
 ```bash
 kubectl -n secreto rollout restart deploy/secreto

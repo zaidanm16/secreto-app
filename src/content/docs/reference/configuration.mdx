@@ -13,7 +13,7 @@ description: Environment variables the Secreto server reads.
 | `SUPER_ADMIN_USERNAME` | No | The protected super admin's username. The default comes from the deployment. |
 | `NEXT_PUBLIC_ENABLE_GITLAB_ENV_UPDATE` | No | Toggles GitLab ENV updates in the browser client. `NEXT_PUBLIC_*` values are inlined at build time, so a runtime override does not reach already-built client code. |
 
-Never commit real values. Put them in a Kubernetes secret and reference it with `existingSecret`; see [Configure the database](../how-to/deployment/configure-database/).
+Never commit real values. Put them in a Kubernetes secret and reference it with `existingSecret`; see [Configure the database](../../how-to/deployment/configure-database/).
 
 ## Precedence
 
