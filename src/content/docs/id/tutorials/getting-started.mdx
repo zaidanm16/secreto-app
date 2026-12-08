@@ -1,0 +1,38 @@
+---
+title: Mulai menggunakan Secreto
+description: Masuk, muat variable sebuah aplikasi, dan simpan perubahan pertama Anda.
+---
+
+Pelajaran ini membawa Anda melewati satu putaran lengkap: temukan aplikasi,
+baca variable-nya, ubah satu, lalu simpan kembali. Kira-kira lima menit.
+
+## Yang Anda butuhkan
+
+- Akun yang dibuat oleh Admin.
+- PIN 4 digit Anda (dipakai untuk mengonfirmasi setiap penulisan).
+- Minimal satu koneksi Vault atau GitLab yang sudah dikonfigurasi Admin.
+
+## Langkah
+
+1. **Masuk** ke URL Secreto Anda dengan nama pengguna dan kata sandi.
+2. Buka **Dashboard** dari sidebar.
+3. Ketik **nama aplikasi** dan pilih **environment** (Development, Staging,
+   Production, atau Hotfix). Kolom nama menyarankan aplikasi saat Anda
+   mengetik. Developer tidak bisa memilih Production.
+4. Tekan **Get**. Jika aplikasi ada di Vault dan GitLab sekaligus, pilih
+   sumbernya.
+5. Variable muncul di editor. Ubah satu nilai.
+6. Tekan **Simpan**, masukkan PIN, dan pilih target: **Vault**, **GitLab**,
+   atau **keduanya**.
+7. Tekan **Get** lagi. Nilai yang Anda ubah sekarang yang dikembalikan sumber.
+
+## Yang seharusnya Anda lihat
+
+Dialog konfirmasi setelah menyimpan, dan nilai baru saat dimuat ulang.
+Penyimpanan yang ditolak biasanya berarti ada key duplikat, spasi di akhir,
+atau tidak ada perubahan sama sekali.
+
+## Selanjutnya
+
+Pelajari semua opsi pengeditan di
+[Kelola ENV variable](../../how-to/users/manage-env-variables/).

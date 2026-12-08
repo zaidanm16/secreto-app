@@ -1,0 +1,38 @@
+---
+title: Getting started with Secreto
+description: Log in, load an application's variables, and save your first change.
+---
+
+This lesson walks you through one complete round trip: find an application,
+read its variables, change one, and save it back. It takes about five minutes.
+
+## What you need
+
+- An account created by an Admin.
+- Your 4-digit PIN (you use it to confirm every write).
+- At least one Vault or GitLab connection already configured by an Admin.
+
+## Steps
+
+1. **Log in** at your Secreto URL with your username and password.
+2. Open **Dashboard** from the sidebar.
+3. Type an **application name** and pick an **environment** (Development,
+   Staging, Production, or Hotfix). The name field suggests applications as
+   you type. Developers cannot pick Production.
+4. Press **Get**. If the application exists in both Vault and GitLab, choose
+   the source.
+5. The variables appear in the editor. Edit one value.
+6. Press **Save**, enter your PIN, and choose the target: **Vault**,
+   **GitLab**, or **both**.
+7. Press **Get** again. Your edited value is now what the source returns.
+
+## What you should see
+
+A confirmation dialog after saving, and the new value after reloading. A
+rejected save usually means a duplicate key, a trailing space, or no change at
+all.
+
+## Next
+
+Learn the full set of editing options in
+[Manage ENV variables](../../how-to/users/manage-env-variables/).

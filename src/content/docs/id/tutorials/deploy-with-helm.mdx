@@ -1,0 +1,82 @@
+---
+title: Deploy Secreto dengan Helm
+description: Jalankan Secreto di Kubernetes dan capai halaman login untuk pertama kali.
+---
+
+Di pelajaran ini Anda memasang Secreto di cluster Kubernetes, menghubungkannya
+ke PostgreSQL, dan mencapai halaman login. Di akhir, Anda punya instance yang
+berjalan; langkah lisensi adalah yang terakhir.
+
+## Yang Anda butuhkan
+
+- Cluster Kubernetes yang bisa Anda deploy, dengan akses `kubectl`.
+- Helm 3.
+- Database PostgreSQL beserta detail koneksinya.
+- License key dari pemilik aplikasi. Tanpanya semua halaman menampilkan
+  halaman maintenance.
+- Chart dari `<chart-location>`. Image container-nya publik:
+  `ghcr.io/zaidanm16/secreto`.
+
+## Langkah
+
+1. **Buat namespace dan secret.** Jangan simpan nilai asli di file yang
+   di-commit.
+
+   ```bash
+   kubectl create namespace secreto
+   kubectl -n secreto create secret generic secreto \
+     --from-literal=DB_HOST=postgres.example.com \
+     --from-literal=DB_PORT=5432 \
+     --from-literal=DB_DATABASE=secreto \
+     --from-literal=DB_USER=secreto \
+     --from-literal=DB_PASSWORD='<DB_PASSWORD>' \
+     --from-literal=JWT_SECRET_KEY="$(openssl rand -base64 48)" \
+     --from-literal=SETTINGS_ENCRYPTION_KEY="$(openssl rand -base64 48)" \
+     --from-literal=LICENSE_KEY='<YOUR_LICENSE_KEY>'
+   ```
+
+2. **Tulis values file** (`/tmp/secreto-values.yaml`) berisi
+   `existingSecret: secreto` dan pilihan routing Anda. Lihat
+   [Konfigurasi routing](../../how-to/deployment/configure-routing/).
+
+3. **Pasang chart.**
+
+   ```bash
+   helm repo add secreto <chart-location>
+   helm repo update
+   helm install secreto secreto/secreto \
+     -f /tmp/secreto-values.yaml -n secreto
+   ```
+
+   Jika chart dipublikasikan sebagai artifact OCI, gunakan
+   `helm install secreto oci://<chart-location>/secreto ...` sebagai gantinya.
+
+4. **Tunggu rollout selesai.**
+
+   ```bash
+   kubectl -n secreto rollout status deploy/secreto
+   ```
+
+5. **Jalankan migrasi database** sekali terhadap database Anda. Lihat
+   [Jalankan migrasi](../../how-to/deployment/run-migrations/).
+
+6. **Akses aplikasi.**
+
+   ```bash
+   kubectl -n secreto port-forward svc/secreto 3000:3000
+   ```
+
+   Buka `http://localhost:3000`.
+
+7. **Selesaikan setup wizard** dan masuk dengan akun admin.
+
+## Yang seharusnya Anda lihat
+
+Halaman login, bukan halaman maintenance. Jika yang muncul halaman
+maintenance, license key hilang, tidak valid, atau kedaluwarsa. Lihat
+[Pasang lisensi](../../how-to/deployment/apply-license/).
+
+## Selanjutnya
+
+- [Install dengan Helm](../../how-to/deployment/install-with-helm/) untuk semua opsi.
+- [Konfigurasi database](../../how-to/deployment/configure-database/) untuk jalur CloudNativePG.
