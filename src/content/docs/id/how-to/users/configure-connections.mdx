@@ -1,0 +1,35 @@
+---
+title: Konfigurasi koneksi
+description: Tambah koneksi Vault dan GitLab dan pilih sumber ENV per environment.
+---
+
+Admin mengonfigurasi koneksi di **Pengaturan**.
+
+## Menambah koneksi
+
+1. Buka **Pengaturan → Koneksi**.
+2. Tekan **Tambah Koneksi** dan pilih **Vault** atau **GitLab**.
+3. Isi nama, URL server, dan access token, lalu simpan.
+4. Pakai **Test koneksi** sebelum mengandalkannya.
+
+Anda bisa menyimpan beberapa koneksi tiap jenis dan berpindah di antaranya; hanya satu tiap jenis yang aktif.
+
+## Memilih sumber ENV
+
+Di **Konfigurasi environment**, pilih **Vault** atau **GitLab** untuk Development, Staging, Production, dan Hotfix secara terpisah.
+
+- Development, Staging, dan Production default ke Vault.
+- Hotfix default ke GitLab.
+- GitLab harus terhubung sebelum bisa dipilih, dan koneksi GitLab terakhir yang sedang dipakai tidak bisa dihapus.
+
+## Path dan alias
+
+- **Path ENV** adalah template dengan `{appName}` dan `{environment}`. Jangan hapus placeholder-nya; Secreto mengisinya per aplikasi dan environment.
+- **Path environment** memetakan environment ke segmen path yang dipakai template (misalnya Production → `prod`).
+- **Alias environment** memetakan nama seperti `dev` ke `development`.
+
+## Deteksi aplikasi
+
+Pilih dari mana daftar nama aplikasi berasal. Nilai ENV tetap mengikuti sumber yang dipilih di atas.
+
+Lihat [Pengaturan sistem](../../reference/system-settings/) untuk tiap opsi.

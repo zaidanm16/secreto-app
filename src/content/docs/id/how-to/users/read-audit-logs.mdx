@@ -1,0 +1,35 @@
+---
+title: Baca log audit
+description: Temukan siapa mengubah apa, lengkap dengan nilai sebelum dan sesudah.
+---
+
+Setiap operasi ENV tercatat di halaman **Log Audit**.
+
+## Filter
+
+- **Rentang waktu** mempersempit periode.
+- **Aksi** memfilter berdasarkan operasi (misalnya buat, ubah, hapus).
+- **Aplikasi** dan **Pengguna** mempersempit cakupan.
+- Pencarian teks bebas mencocokkan isi entri log.
+
+Gabungkan filter untuk menjawab pertanyaan spesifik, seperti "siapa yang mengubah `DB_HOST` di Production minggu lalu".
+
+## Isi entri log
+
+Tiap entri mencatat waktu, pengguna yang bertindak, aksi, aplikasi dan environment, serta nilai sebelum dan sesudah dari variable yang berubah.
+
+## Apa yang bisa Anda lihat
+
+Visibilitas mengikuti peran Anda:
+
+- **Developer** hanya melihat entri miliknya sendiri.
+- **Operational** melihat entri non-admin.
+- **Admin** melihat semuanya.
+
+## Kenapa penting
+
+Log adalah catatan yang Anda pakai saat deployment rusak setelah perubahan ENV, atau saat perlu membuktikan sebuah kredensial sudah dirotasi. Perlakukan nilai sebelum/sesudah sebagai data sensitif.
+
+## Terkait
+
+- [Penjelasan: jejak audit](../../explanation/audit-trail/) tentang alasan log berbentuk begini.

@@ -1,0 +1,35 @@
+---
+title: Read audit logs
+description: Find who changed what, with before and after values.
+---
+
+Every ENV operation is recorded on the **Logs** page.
+
+## Filter
+
+- **Time range** narrows the period.
+- **Action** filters by operation (for example create, update, delete).
+- **Application** and **User** narrow the scope.
+- Free-text search matches the content of a log entry.
+
+Combine filters to answer a specific question, such as "who changed `DB_HOST` in Production last week".
+
+## What a log entry shows
+
+Each entry records the time, the acting user, the action, the application and environment, and the before and after values of the changed variables.
+
+## What you can see
+
+Visibility follows your role:
+
+- **Developer** sees only their own entries.
+- **Operational** sees non-admin entries.
+- **Admin** sees everything.
+
+## Why it matters
+
+The log is the record you use when a deployment breaks after an ENV change, or when you need to prove that a credential was rotated. Treat before/after values as sensitive.
+
+## Related
+
+- [Explanation: the audit trail](../../explanation/audit-trail/) for why the log is shaped this way.

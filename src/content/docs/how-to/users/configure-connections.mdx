@@ -1,0 +1,35 @@
+---
+title: Configure connections
+description: Add Vault and GitLab connections and choose the ENV source per environment.
+---
+
+Admins configure connections in **Settings**.
+
+## Add a connection
+
+1. Open **Settings → Connections**.
+2. Press **Add connection** and choose **Vault** or **GitLab**.
+3. Fill in the name, server URL, and access token, then save.
+4. Use **Test connection** before you rely on it.
+
+You can keep several connections of each type and switch between them; only one of each is active at a time.
+
+## Choose the ENV source
+
+Under **Environment configuration**, pick **Vault** or **GitLab** for Development, Staging, Production, and Hotfix independently.
+
+- Development, Staging, and Production default to Vault.
+- Hotfix defaults to GitLab.
+- GitLab must be connected before it can be selected, and the last GitLab connection in use cannot be removed.
+
+## Paths and aliases
+
+- **ENV path** is a template with `{appName}` and `{environment}`. Do not remove the placeholders; Secreto fills them per application and environment.
+- **Environment paths** map an environment to the path segment used in the template (for example Production → `prod`).
+- **Environment aliases** map names such as `dev` to `development`.
+
+## Application discovery
+
+Choose where the application name list comes from. The ENV values still come from the source selected above.
+
+See [System settings](../../reference/system-settings/) for each option.

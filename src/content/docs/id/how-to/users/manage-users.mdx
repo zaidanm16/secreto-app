@@ -1,0 +1,36 @@
+---
+title: Kelola pengguna
+description: Buat akun, atur peran dan izin per aplikasi, dan nonaktifkan pengguna.
+---
+
+Manajemen pengguna tersedia untuk Admin di halaman **Manajemen Pengguna**.
+
+## Membuat pengguna
+
+1. Tekan **Tambah Pengguna**.
+2. Isi nama pengguna (huruf kecil, unik, tanpa spasi), email opsional, dan kata sandi minimal 8 karakter.
+3. Pilih peran: **Admin**, **Operational**, atau **Developer**.
+4. Tambah izin aplikasi: pola glob seperti `backend-*`, beserta operasi dan environment yang diizinkan. **Semua Aplikasi** mencakup semuanya.
+5. Aktifkan **Akses Production** hanya untuk orang yang boleh menyentuh ENV production.
+6. Aktifkan **Boleh kelola pengguna** hanya untuk orang yang boleh mengelola akun lain.
+7. Setel PIN 4 digit pengguna.
+
+## Mengedit dan menonaktifkan
+
+- Cari dan filter daftar berdasarkan nama, peran, atau status.
+- Buka pengguna untuk mengubah peran, izin, kata sandi, atau PIN.
+- Nonaktifkan akun alih-alih menghapusnya saat ada orang yang keluar: akun nonaktif tidak bisa login, tetapi riwayat audit-nya tetap bermakna.
+
+## Menyalin izin
+
+Pakai **Salin Izin dari Pengguna** untuk memulai dari set izin akun yang sudah ada. Tindakan ini menimpa izin saat ini, jadi periksa dulu sebelum menyimpan.
+
+## Peran sekilas
+
+| Peran | Akses |
+|---|---|
+| Admin | Semuanya, termasuk pengguna dan pengaturan sistem |
+| Operational | Buat, ubah, hapus, dan lihat ENV |
+| Developer | Hanya baca, tanpa production |
+
+Lihat [Peran dan izin](../../reference/roles-and-permissions/) untuk matriks lengkapnya.

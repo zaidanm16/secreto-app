@@ -1,0 +1,36 @@
+---
+title: Manage users
+description: Create accounts, assign roles and per-app permissions, and deactivate users.
+---
+
+User management is available to Admins on the **Users** page.
+
+## Create a user
+
+1. Press **Add user**.
+2. Fill in the username (lowercase, unique, no spaces), an optional email, and a password of at least 8 characters.
+3. Pick a role: **Admin**, **Operational**, or **Developer**.
+4. Add application permissions: a glob pattern such as `backend-*`, plus the operations and environments it allows. **All applications** covers everything.
+5. Toggle **Production access** only for people who may touch production ENV.
+6. Toggle **Can manage users** only for people who may manage other accounts.
+7. Set the user's 4-digit PIN.
+
+## Edit and deactivate
+
+- Search and filter the list by name, role, or status.
+- Open a user to change role, permissions, password, or PIN.
+- Deactivate an account instead of deleting it when someone leaves: inactive accounts cannot log in, but their audit history stays meaningful.
+
+## Copy permissions
+
+Use **Copy permissions from user** to start from an existing account's permission set. It overwrites the current permissions, so review before saving.
+
+## Roles at a glance
+
+| Role | Access |
+|---|---|
+| Admin | Everything, including users and system settings |
+| Operational | Create, update, delete, and view ENV |
+| Developer | Read-only, no production |
+
+See [Roles and permissions](../../reference/roles-and-permissions/) for the full matrix.
